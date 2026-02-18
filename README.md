@@ -1,16 +1,57 @@
-# React + Vite
+Nexza Tech - Entrega Final React JS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Esta es una Single Page Application (SPA) de e-commerce desarrollada como proyecto final para el curso de React en Coderhouse. La tienda se especializa en hardware de alta gama, ofreciendo una experiencia de navegación fluida, segura y totalmente responsive.
 
-Currently, two official plugins are available:
+Link del Proyecto: [https://proyectofinal-zaccheo.netlify.app/]
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
+El proyecto ha sido desarrollado siguiendo los requisitos técnicos y de UX solicitados:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+--------------------------------Arquitectura de Componentes------------------------------------- 
 
-## Expanding the ESLint configuration
+Componentes Contenedores: `ItemListContainer` y `ItemDetailContainer` encargados del fetching de datos y lógica de estado.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Componentes de Presentación: `ItemList`, `Item`, `ItemDetail`, `Cart` y `CartItem` dedicados a la interfaz de usuario.
+
+Navegación: Gestión de rutas mediante `react-router-dom` para una navegación SPA sin recargas.
+
+-----------------------------------Gestión de Datos y Estado Global------------------------------
+
+Context API: Uso de `CartContext` para la administración global del carrito de compras.
+
+Sincronización de Stock: Validación en tiempo real tanto en el detalle del producto como en el carrito (+/-), impidiendo superar el stock disponible en la base de datos.
+
+Persistencia: Cálculo dinámico de unidades totales en el `CartWidget`, subtotales por producto y total general de la orden.
+
+-----------------------------------Integración con Firebase (Firestore)---------------------------
+
+Catálogo: Los productos se consumen directamente desde una colección de Cloud Firestore.
+
+Ordenes de Compra: Al completar el checkout, se genera un documento en la colección `ordenes`, almacenando los datos del comprador, los items adquiridos y el timestamp del servidor.
+
+---------------------------------------Experiencia de Usuario (UX)---------------------------------
+
+Feedback Visual: Implementación de loaders (spinners) durante la carga de datos y renderizado condicional para carritos vacíos o errores.
+
+Responsive Design: Diseño adaptado para dispositivos móviles (Media Queries) para garantizar una correcta visualización en todos los tamaños de pantalla.
+
+Finalización: Se le otorga al usuario el ID único de su orden al finalizar la transacción exitosamente.
+
+
+----------------------------------Tecnologías Utilizadas---------------------------------------------
+
+React JS (Vite)
+Firebase (Firestore)
+React Router Dom
+CSS3
+
+--------------------------------------Instalación Local:---------------------------------------------
+
+1. Clonar el repositorio: `git clone https://github.com/gerzack/ProyectoFinal-Zaccheo.git`
+2. Instalar dependencias: `npm install`
+3. Iniciar el servidor de desarrollo: `npm run dev`
+
+
+
+
+Gerardo Zaccheo - Coderhouse (2026)
